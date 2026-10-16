@@ -122,7 +122,7 @@
                                                 </button>
                                             </form>
                                             <form action="{{ route('users.resetPassword', $user) }}" method="POST" style="display:inline;"
-                                                onsubmit="return confirm('¿Restablecer la contraseña de este usuario a la predeterminada?');">
+                                                onsubmit="return confirm('¿Está seguro de restablecer la contraseña de este usuario? Se generará una nueva clave temporal.');">
                                                 @csrf
                                                 @method('PATCH')
                                                 <button type="submit" class="btn btn-sm btn-outline-warning d-inline-flex align-items-center gap-1" title="Restablecer contraseña">

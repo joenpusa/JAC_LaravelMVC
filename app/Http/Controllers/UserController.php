@@ -52,11 +52,17 @@ class UserController extends Controller
 
     public function resetPassword(User $user)
     {
-        $newPassword = Str::random(8) . rand(1000, 9999);;
+        $newPassword = Str::random(8) . rand(1000, 9999);
         $user->password = Hash::make($newPassword);
         $user->save();
 
-        return redirect()->route('users.index')->with('success', 'Contraseña restablecida');
+        return redirect()->route('users.index')
+            ->with('password_reset_data', [
+                'user' => $user->name,
+                'email' => $user->email,
+                'password' => $newPassword,
+            ])
+            ->with('success', "Contraseña restablecida exitosamente para {$user->name}. Nueva contraseña: {$newPassword}");
     }
 
     public function showChangePasswordForm()
