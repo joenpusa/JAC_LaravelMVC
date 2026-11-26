@@ -88,7 +88,7 @@
             $entidad = $junta ?? ($asociacion ?? null);
 
             // 1. Tipo de entidad diferenciador
-            $tipoEntidadTexto = $esAsociacion ? 'Asociación Comunal de Juntas' : 'Junta de Acción Comunal';
+            $tipoEntidadTexto = $esAsociacion ? 'Asociación' : 'Junta de Acción Comunal';
 
             // 2. Conector inteligente 'del ' para el nombre de la entidad
             $rawNombre = trim($certificado->nombre_junta ?? ($entidad->nombre ?? ''));
