@@ -52,7 +52,7 @@ Route::middleware(['auth'])->group(function () {
     Route::patch('/users/{user}/toggle-active', [UserController::class, 'toggleActive'])->name('users.toggleActive');
     Route::patch('/users/{user}/reset-password', [UserController::class, 'resetPassword'])->name('users.resetPassword');
     Route::get('/password/change', [UserController::class, 'showChangePasswordForm'])->name('password.change')->middleware('auth');
-    Route::post('/password/change', [UserController::class, 'changePassword'])->name('password.update')->middleware('auth');
+    Route::post('/password/change', [UserController::class, 'changePassword'])->name('password.change.update')->middleware('auth');
 
     Route::post('/comisiones', [ComisionController::class, 'store'])->name('comisiones.store');
     Route::delete('/comisiones/{id}', [ComisionController::class, 'destroy'])->name('comisiones.destroy');

@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Junta;
 use App\Models\Asociacion;
 use App\Models\Configuracion;
-use PDF;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class CertificadoController extends Controller
 {
@@ -66,7 +66,7 @@ class CertificadoController extends Controller
                     'tipo'                          => 'Junta'
                 ]);
                 $config = Configuracion::first();
-                $pdf = PDF::loadView('certificados.certificado', compact('certificado','config','junta'));
+                $pdf = Pdf::loadView('certificados.certificado', compact('certificado','config','junta'));
                 return $pdf->download('certificado.pdf');
             } else {
                 return redirect()->back()->withErrors(['num_documento' => 'El número de documento no coincide con el ' . strtolower($validated['cargo']) . ' de la junta seleccionada.']);
@@ -110,7 +110,7 @@ class CertificadoController extends Controller
                     'tipo'                          => 'Asociación'
                 ]);
                 $config = Configuracion::first();
-                $pdf = PDF::loadView('certificados.certificado', compact('certificado', 'config', 'asociacion'));
+                $pdf = Pdf::loadView('certificados.certificado', compact('certificado', 'config', 'asociacion'));
                 return $pdf->download('certificadoAsociacion.pdf');
             } else {
                 return redirect()->back()->withErrors(['num_documento' => 'El número de documento no coincide con el ' . strtolower($validated['cargo']) . ' de la asociación seleccionada.']);

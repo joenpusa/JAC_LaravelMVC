@@ -28,10 +28,18 @@ class UpdateAsociacionesTable extends Migration
             $table->string('keyanexo')->nullable()->after('nomanexo');
         });
 
-        // Modificar campos existentes a nullable usando sentencias DB
-        DB::statement('ALTER TABLE asociaciones MODIFY resolucion VARCHAR(255) NULL;');
-        DB::statement('ALTER TABLE asociaciones MODIFY personeria VARCHAR(255) NULL;');
-        DB::statement('ALTER TABLE asociaciones MODIFY presidente_id BIGINT UNSIGNED NULL;');
+        // Modificar campos existentes a nullable manteniendo compatibilidad entre MySQL y SQLite
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement('ALTER TABLE asociaciones MODIFY resolucion VARCHAR(255) NULL;');
+            DB::statement('ALTER TABLE asociaciones MODIFY personeria VARCHAR(255) NULL;');
+            DB::statement('ALTER TABLE asociaciones MODIFY presidente_id BIGINT UNSIGNED NULL;');
+        } else {
+            Schema::table('asociaciones', function (Blueprint $table) {
+                $table->string('resolucion')->nullable()->change();
+                $table->string('personeria')->nullable()->change();
+                $table->unsignedBigInteger('presidente_id')->nullable()->change();
+            });
+        }
     }
 
     /**
@@ -41,8 +49,15 @@ class UpdateAsociacionesTable extends Migration
      */
     public function down()
     {
-        DB::statement('ALTER TABLE asociaciones MODIFY resolucion VARCHAR(255) NOT NULL;');
-        DB::statement('ALTER TABLE asociaciones MODIFY presidente_id BIGINT UNSIGNED NOT NULL;');
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement('ALTER TABLE asociaciones MODIFY resolucion VARCHAR(255) NOT NULL;');
+            DB::statement('ALTER TABLE asociaciones MODIFY presidente_id BIGINT UNSIGNED NOT NULL;');
+        } else {
+            Schema::table('asociaciones', function (Blueprint $table) {
+                $table->string('resolucion')->nullable(false)->change();
+                $table->unsignedBigInteger('presidente_id')->nullable(false)->change();
+            });
+        }
 
         Schema::table('asociaciones', function (Blueprint $table) {
             $table->dropColumn([

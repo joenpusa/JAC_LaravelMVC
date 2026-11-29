@@ -43,7 +43,7 @@
     <script src="{{ asset('assets/js/phoenix.js') }}"></script>
     <script src="{{ asset('assets/js/ecommerce-dashboard.js') }}"></script>
 
-    <script src="{{ mix('js/app.js') }}"></script>
+    @vite(['resources/js/app.js'])
     <script async defer src="https://buttons.github.io/buttons.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     @stack('scripts')

@@ -24,10 +24,18 @@ class UpdateJuntasTable extends Migration
             $table->string('zona')->nullable()->after('tipo_oac');
         });
 
-        // Modificar campos existentes a nullable usando sentencias DB para evitar requerir doctrine/dbal
-        \Illuminate\Support\Facades\DB::statement('ALTER TABLE juntas MODIFY resolucion VARCHAR(255) NULL;');
-        \Illuminate\Support\Facades\DB::statement('ALTER TABLE juntas MODIFY personeria VARCHAR(255) NULL;');
-        \Illuminate\Support\Facades\DB::statement('ALTER TABLE juntas MODIFY presidente_id BIGINT UNSIGNED NULL;');
+        // Modificar campos existentes a nullable manteniendo compatibilidad entre MySQL y SQLite
+        if (\Illuminate\Support\Facades\DB::getDriverName() === 'mysql') {
+            \Illuminate\Support\Facades\DB::statement('ALTER TABLE juntas MODIFY resolucion VARCHAR(255) NULL;');
+            \Illuminate\Support\Facades\DB::statement('ALTER TABLE juntas MODIFY personeria VARCHAR(255) NULL;');
+            \Illuminate\Support\Facades\DB::statement('ALTER TABLE juntas MODIFY presidente_id BIGINT UNSIGNED NULL;');
+        } else {
+            Schema::table('juntas', function (Blueprint $table) {
+                $table->string('resolucion')->nullable()->change();
+                $table->string('personeria')->nullable()->change();
+                $table->unsignedBigInteger('presidente_id')->nullable()->change();
+            });
+        }
     }
 
     /**
@@ -38,9 +46,17 @@ class UpdateJuntasTable extends Migration
     public function down()
     {
         // Revertir campos existentes
-        \Illuminate\Support\Facades\DB::statement('ALTER TABLE juntas MODIFY resolucion VARCHAR(255) NOT NULL;');
-        \Illuminate\Support\Facades\DB::statement('ALTER TABLE juntas MODIFY personeria VARCHAR(255) NOT NULL;');
-        \Illuminate\Support\Facades\DB::statement('ALTER TABLE juntas MODIFY presidente_id BIGINT UNSIGNED NOT NULL;');
+        if (\Illuminate\Support\Facades\DB::getDriverName() === 'mysql') {
+            \Illuminate\Support\Facades\DB::statement('ALTER TABLE juntas MODIFY resolucion VARCHAR(255) NOT NULL;');
+            \Illuminate\Support\Facades\DB::statement('ALTER TABLE juntas MODIFY personeria VARCHAR(255) NOT NULL;');
+            \Illuminate\Support\Facades\DB::statement('ALTER TABLE juntas MODIFY presidente_id BIGINT UNSIGNED NOT NULL;');
+        } else {
+            Schema::table('juntas', function (Blueprint $table) {
+                $table->string('resolucion')->nullable(false)->change();
+                $table->string('personeria')->nullable(false)->change();
+                $table->unsignedBigInteger('presidente_id')->nullable(false)->change();
+            });
+        }
 
         Schema::table('juntas', function (Blueprint $table) {
             // Eliminar campos nuevos

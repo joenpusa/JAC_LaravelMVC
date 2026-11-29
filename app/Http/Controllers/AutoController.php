@@ -7,7 +7,7 @@ use App\Models\Junta;
 use App\Models\Asociacion;
 use App\Models\Configuracion;
 use Illuminate\Http\Request;
-use PDF;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\File;
 
 
@@ -55,7 +55,7 @@ class AutoController extends Controller
             $config = Configuracion::first();
 
             // Generar PDF
-            $pdf = PDF::loadView($view, compact('auto', 'config', 'owner'));
+            $pdf = Pdf::loadView($view, compact('auto', 'config', 'owner'));
 
             // Nombre de archivo dinámico
             $tipo_nombre = strtoupper($request->tipo ?? 'AUTO');
