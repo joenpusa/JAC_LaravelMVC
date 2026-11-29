@@ -41,7 +41,7 @@
     <script src="{{ asset('assets/js/core/bootstrap.min.js') }}"></script>
     <script src="{{ asset('assets/js/phoenix.js') }}"></script>
     <script src="{{ asset('assets/js/ecommerce-dashboard.js') }}"></script>
-    <script src="{{ mix('js/app.js') }}"></script>
+    @vite(['resources/js/app.js'])
 
     <!-- Github buttons -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>

@@ -27,7 +27,7 @@
                             Credenciales de Acceso
                         </h5>
                     </div>
-                    <form action="{{ route('password.update') }}" method="POST">
+                    <form action="{{ route('password.change.update') }}" method="POST">
                         @csrf
                         <div class="card-body p-4">
                             <div class="mb-3">
