@@ -149,61 +149,11 @@
                 </div>
                 <div class="card-body">
                     <div class="row g-3">
-                        <div class="col-12 col-md-6">
-                            <label for="presidente">Presidente</label>
-                            <select name="presidente_id" id="presidente" class="form-select select2" style="width: 100%">
-                                <option value="">Seleccione el presidente</option>
-                                @foreach ($funcionarios as $funcionario)
-                                    <option value="{{ $funcionario->id }}" {{ old('presidente_id') == $funcionario->id ? 'selected' : '' }}>
-                                        {{ $funcionario->num_documento }} - {{ $funcionario->nombre }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-12 col-md-6">
-                            <label for="vicepresidente">Vicepresidente</label>
-                            <select name="vicepresidente_id" id="vicepresidente" class="form-select select2" style="width: 100%">
-                                <option value="">Seleccione el vicepresidente</option>
-                                @foreach ($funcionarios as $funcionario)
-                                    <option value="{{ $funcionario->id }}" {{ old('vicepresidente_id') == $funcionario->id ? 'selected' : '' }}>
-                                        {{ $funcionario->num_documento }} - {{ $funcionario->nombre }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-12 col-md-4">
-                            <label for="secretario">Secretario</label>
-                            <select name="secretario_id" id="secretario" class="form-select select2" style="width: 100%">
-                                <option value="">Seleccione el secretario</option>
-                                @foreach ($funcionarios as $funcionario)
-                                    <option value="{{ $funcionario->id }}" {{ old('secretario_id') == $funcionario->id ? 'selected' : '' }}>
-                                        {{ $funcionario->num_documento }} - {{ $funcionario->nombre }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-12 col-md-4">
-                            <label for="tesorero">Tesorero</label>
-                            <select name="tesorero_id" id="tesorero" class="form-select select2" style="width: 100%">
-                                <option value="">Seleccione el tesorero</option>
-                                @foreach ($funcionarios as $funcionario)
-                                    <option value="{{ $funcionario->id }}" {{ old('tesorero_id') == $funcionario->id ? 'selected' : '' }}>
-                                        {{ $funcionario->num_documento }} - {{ $funcionario->nombre }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-12 col-md-4">
-                            <label for="fiscal">Fiscal</label>
-                            <select name="fiscal_id" id="fiscal" class="form-select select2" style="width: 100%">
-                                <option value="">Seleccione el fiscal</option>
-                                @foreach ($funcionarios as $funcionario)
-                                    <option value="{{ $funcionario->id }}" {{ old('fiscal_id') == $funcionario->id ? 'selected' : '' }}>
-                                        {{ $funcionario->num_documento }} - {{ $funcionario->nombre }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
+                        @include('partials.dignatarios-selects', [
+                            'modelo' => null,
+                            'funcionariosSeleccionados' => $funcionariosSeleccionados,
+                            'colBottom' => 'col-12 col-md-4',
+                        ])
                     </div>
                 </div>
                 <div class="card-footer bg-light py-3 d-flex justify-content-end gap-2">
@@ -217,16 +167,3 @@
         </form>
     </div>
 @endsection
-
-@push('scripts')
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-    <script>
-        $(document).ready(function() {
-            $('.select2').select2({
-                theme: 'bootstrap-5',
-                width: '100%',
-                placeholder: 'Seleccione una opción'
-            });
-        });
-    </script>
-@endpush

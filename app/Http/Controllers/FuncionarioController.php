@@ -168,6 +168,34 @@ class FuncionarioController extends Controller
         return redirect()->back()->with('success', 'Documento cargado correctamente.');
     }
 
+    public function buscar(Request $request)
+    {
+        $search = trim((string) $request->input('q', ''));
+
+        $query = Funcionario::query()->select(['id', 'num_documento', 'nombre']);
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('num_documento', 'LIKE', "%{$search}%")
+                  ->orWhere('nombre', 'LIKE', "%{$search}%");
+            });
+        }
+
+        $funcionarios = $query->orderBy('nombre', 'asc')->paginate(20);
+
+        return response()->json([
+            'results' => $funcionarios->getCollection()->map(function ($funcionario) {
+                return [
+                    'id' => $funcionario->id,
+                    'text' => "{$funcionario->num_documento} - {$funcionario->nombre}",
+                ];
+            })->values(),
+            'pagination' => [
+                'more' => $funcionarios->hasMorePages(),
+            ],
+        ]);
+    }
+
     public function import(Request $request)
     {
         $request->validate([

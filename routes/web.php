@@ -29,6 +29,7 @@ Route::get('/asociaciones/por-municipio/{municipio}', [AsociacionController::cla
 
 Route::middleware(['auth'])->group(function () {
     //Rutas protegidas por autenticacion
+    Route::get('/funcionarios/buscar', [FuncionarioController::class, 'buscar'])->name('funcionarios.buscar');
     Route::resource('funcionarios', FuncionarioController::class);
     Route::get('/juntas/export', [JuntaController::class, 'export'])->name('juntas.export');
     Route::post('/juntas/import', [JuntaController::class, 'import'])->name('juntas.import');

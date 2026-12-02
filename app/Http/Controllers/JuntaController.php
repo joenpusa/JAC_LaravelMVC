@@ -50,10 +50,10 @@ class JuntaController extends Controller
      */
     public function create()
     {
-        $funcionarios = Funcionario::all();
+        $funcionariosSeleccionados = Funcionario::seleccionadosParaFormulario();
         $comunas = Comuna::all();
         $municipios = Municipio::all();
-        return view('juntas.create', compact('funcionarios', 'comunas', 'municipios'));
+        return view('juntas.create', compact('funcionariosSeleccionados', 'comunas', 'municipios'));
     }
 
     /**
@@ -143,11 +143,11 @@ class JuntaController extends Controller
      */
     public function edit(Junta $junta)
     {
-        $funcionarios = Funcionario::all();
+        $funcionariosSeleccionados = Funcionario::seleccionadosParaFormulario($junta);
         $comunas = Comuna::all();
         $municipios = Municipio::all();
         $junta->load(['documentos', 'comisiones', 'autos', 'carpetas']);
-        return view('juntas.edit', compact('junta','funcionarios','comunas','municipios'));
+        return view('juntas.edit', compact('junta', 'funcionariosSeleccionados', 'comunas', 'municipios'));
     }
 
     /**
