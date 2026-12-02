@@ -43,9 +43,62 @@
     <script src="{{ asset('assets/js/phoenix.js') }}"></script>
     <script src="{{ asset('assets/js/ecommerce-dashboard.js') }}"></script>
 
-    @vite(['resources/js/app.js'])
     <script async defer src="https://buttons.github.io/buttons.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            const select2Language = {
+                searching: function() { return 'Buscando...'; },
+                noResults: function() { return 'No se encontraron resultados'; },
+                loadingMore: function() { return 'Cargando más resultados...'; },
+                errorLoading: function() { return 'No se pudieron cargar los resultados'; }
+            };
+
+            $('.select2').each(function() {
+                if (!$(this).hasClass('select2-hidden-accessible')) {
+                    $(this).select2({
+                        theme: 'bootstrap-5',
+                        width: '100%',
+                        placeholder: $(this).data('placeholder') || 'Seleccione una opción',
+                        language: select2Language
+                    });
+                }
+            });
+
+            $('.select2-dignatario').each(function() {
+                const $el = $(this);
+                $el.select2({
+                    theme: 'bootstrap-5',
+                    width: '100%',
+                    allowClear: true,
+                    placeholder: $el.data('placeholder') || 'Buscar por documento o nombre...',
+                    language: select2Language,
+                    ajax: {
+                        url: $el.data('ajax-url'),
+                        dataType: 'json',
+                        delay: 250,
+                        data: function(params) {
+                            return {
+                                q: params.term || '',
+                                page: params.page || 1
+                            };
+                        },
+                        processResults: function(data, params) {
+                            params.page = params.page || 1;
+                            return {
+                                results: data.results,
+                                pagination: {
+                                    more: data.pagination && data.pagination.more
+                                }
+                            };
+                        },
+                        cache: true
+                    }
+                });
+            });
+        });
+    </script>
     @stack('scripts')
 </body>
 

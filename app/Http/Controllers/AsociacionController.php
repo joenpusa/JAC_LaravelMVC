@@ -52,10 +52,10 @@ class AsociacionController extends Controller
      */
     public function create()
     {
-        $funcionarios = Funcionario::all();
+        $funcionariosSeleccionados = Funcionario::seleccionadosParaFormulario();
         $comunas = Comuna::all();
         $municipios = Municipio::all();
-        return view('asociaciones.create', compact('funcionarios', 'comunas', 'municipios'));
+        return view('asociaciones.create', compact('funcionariosSeleccionados', 'comunas', 'municipios'));
     }
 
     /**
@@ -149,11 +149,11 @@ class AsociacionController extends Controller
      */
     public function edit(Asociacion $asociacion)
     {
-        $funcionarios = Funcionario::all();
+        $funcionariosSeleccionados = Funcionario::seleccionadosParaFormulario($asociacion);
         $comunas = Comuna::all();
         $municipios = Municipio::all();
         $asociacion->load(['documentos', 'comisiones', 'autos', 'carpetas']);
-        return view('asociaciones.edit', compact('asociacion', 'funcionarios', 'comunas', 'municipios'));
+        return view('asociaciones.edit', compact('asociacion', 'funcionariosSeleccionados', 'comunas', 'municipios'));
     }
 
     /**

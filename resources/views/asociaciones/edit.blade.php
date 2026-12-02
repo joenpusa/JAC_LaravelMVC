@@ -138,61 +138,11 @@
                         <!-- Dignatarios individuales -->
                         <div class="col-12"><hr class="my-2"></div>
 
-                        <div class="col-12 col-md-6">
-                            <label for="presidente">Presidente</label>
-                            <select name="presidente_id" id="presidente" class="form-select select2" style="width: 100%">
-                                <option value="">Seleccione el presidente</option>
-                                @foreach ($funcionarios as $funcionario)
-                                    <option value="{{ $funcionario->id }}"
-                                        {{ old('presidente_id', $asociacion->presidente_id ?? '') == $funcionario->id ? 'selected' : '' }}>
-                                        {{ $funcionario->num_documento }} - {{ $funcionario->nombre }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-12 col-md-6">
-                            <label for="vicepresidente">Vicepresidente</label>
-                            <select name="vicepresidente_id" id="vicepresidente" class="form-select select2" style="width: 100%">
-                                <option value="">Seleccione el vicepresidente</option>
-                                @foreach ($funcionarios as $funcionario)
-                                    <option value="{{ $funcionario->id }}"
-                                        {{ old('vicepresidente_id', $asociacion->vicepresidente_id ?? '') == $funcionario->id ? 'selected' : '' }}>
-                                        {{ $funcionario->num_documento }} - {{ $funcionario->nombre }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-12 col-md-6">
-                            <label for="secretario">Secretario</label>
-                            <select name="secretario_id" id="secretario" class="form-select select2" style="width: 100%">
-                                <option value="">Seleccione el secretario</option>
-                                @foreach ($funcionarios as $funcionario)
-                                    <option value="{{ $funcionario->id }}"
-                                        {{ old('secretario_id', $asociacion->secretario_id ?? '') == $funcionario->id ? 'selected' : '' }}>
-                                        {{ $funcionario->num_documento }} - {{ $funcionario->nombre }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-12 col-md-6">
-                            <label for="tesorero">Tesorero</label>
-                            <select name="tesorero_id" id="tesorero" class="form-select select2" style="width: 100%">
-                                <option value="">Seleccione el tesorero</option>
-                                @foreach ($funcionarios as $funcionario)
-                                    <option value="{{ $funcionario->id }}"
-                                        {{ old('tesorero_id', $asociacion->tesorero_id ?? '') == $funcionario->id ? 'selected' : '' }}>
-                                        {{ $funcionario->num_documento }} - {{ $funcionario->nombre }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-12 col-md-6">
-                            <label for="fiscal">Fiscal</label>
-                            <select name="fiscal_id" id="fiscal" class="form-select select2" style="width: 100%">
-                                <option value="">Seleccione el fiscal</option>
-                                @foreach ($funcionarios as $funcionario)
-                                    <option value="{{ $funcionario->id }}"
-                                        {{ old('fiscal_id', $asociacion->fiscal_id ?? '') == $funcionario->id ? 'selected' : '' }}>
-                                        {{ $funcionario->num_documento }} - {{ $funcionario->nombre }}</option>
-                                @endforeach
-                            </select>
-                        </div>
+                        @include('partials.dignatarios-selects', [
+                            'modelo' => $asociacion ?? null,
+                            'funcionariosSeleccionados' => $funcionariosSeleccionados,
+                            'colBottom' => 'col-12 col-md-6',
+                        ])
                     </div>
                 </div>
             </div>

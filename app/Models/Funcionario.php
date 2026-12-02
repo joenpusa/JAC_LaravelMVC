@@ -35,4 +35,26 @@ class Funcionario extends Model
     {
         return $this->hasMany(Asociacion::class);
     }
+
+    /**
+     * Obtiene solo los funcionarios actualmente seleccionados (o en old()) para los combos de dignatarios.
+     */
+    public static function seleccionadosParaFormulario(?object $modelo = null): \Illuminate\Support\Collection
+    {
+        $campos = ['presidente_id', 'vicepresidente_id', 'secretario_id', 'tesorero_id', 'fiscal_id'];
+        $ids = collect($campos)
+            ->map(fn ($campo) => old($campo, $modelo?->{$campo}))
+            ->filter()
+            ->unique()
+            ->values();
+
+        if ($ids->isEmpty()) {
+            return collect();
+        }
+
+        return static::whereIn('id', $ids)
+            ->select(['id', 'num_documento', 'nombre'])
+            ->get()
+            ->keyBy('id');
+    }
 }
